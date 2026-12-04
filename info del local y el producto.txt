@@ -1,0 +1,30 @@
+Crea una aplicación web completa y autocontenida en un solo archivo HTML (con CSS y JavaScript integrados, sin dependencias externas ni bases de datos en la nube) que funcione como carta de menú digital interactiva para el local gastronómico "El Arriero", diseñada para enviarse como archivo por WhatsApp a los clientes.
+
+1. Identidad del Local y Logo:
+- Nombre del comercio: "El Arriero".
+- Encabezado con espacio destacado para el logotipo del local (con un ícono o placeholder elegante por defecto hasta que se cargue el logo real) y el título "El Arriero".
+
+2. Catálogo inicial de platos (moneda en Pesos Argentinos - ARS, formato $12.000):
+- Sándwich: $12.000
+- Hamburguesa: $10.000
+- Costeleta común: $13.000
+- Costeleta al caballo: $14.000
+- Milanesa napolitana: $14.000
+- Milanesa común: $13.000
+
+3. Funciones para el cliente (vista principal):
+- Diseño limpio, moderno, con estética cálida/gastronómica y totalmente adaptable a celulares (mobile-first).
+- Lista clara de platos con su nombre, precio en pesos argentinos ($) y estado visual (Disponible o Agotado). Los platos marcados como agotados deben verse atenuados y bloquear el botón de agregar.
+- Botones (+ / -) para sumar cantidades y un carrito de compras flotante o desplegable que calcule el total automáticamente en pesos argentinos.
+- Formulario rápido de pedido: Nombre del cliente, modalidad (Retiro en el local o Delivery) y dirección o aclaraciones.
+- Botón "Enviar Pedido por WhatsApp" que genere el mensaje completo con el nombre del local ("El Arriero"), el detalle de platos, cantidades, subtotales, total general y datos del cliente, abriendo directamente `https://wa.me/NUMERO?text=...`.
+
+4. Panel de Administración Local (sin nube ni servidores):
+- Botón discreto en el pie de página llamado "Administrar Menú" (con opción de clave simple editable, ej: 1234).
+- Dentro del panel, permitir:
+  * Subir o cambiar el logo del local desde el dispositivo (usando FileReader para convertir la imagen a Base64 e incrustarla dentro del propio código HTML, de modo que al descargar el archivo el logo viaje incluido sin depender de internet).
+  * Interruptor rápido en cada plato para cambiar su estado entre "Disponible" y "Agotado".
+  * Editar nombre, precio o descripción de los platos existentes.
+  * Agregar platos nuevos y eliminar platos existentes.
+  * Configurar el número de WhatsApp del local y editar el nombre del comercio si fuera necesario.
+- Botón "Descargar HTML Actualizado": debe tomar todo el estado actual de la página (incluyendo el logo en Base64, los platos agregados/editados, precios, disponibilidad y teléfono) y descargar un nuevo archivo `menu_el_arriero.html` listo para reenviar directamente a los clientes por WhatsApp.
